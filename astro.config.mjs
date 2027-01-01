@@ -8,11 +8,16 @@ export default defineConfig({
         starlight({
             title: 'Scrmux',
             description: 'The unified, zero-client streaming hub for all your screens—built for both humans and AI agents.',
+            defaultLocale: 'root',
+            locales: {
+                root: { label: 'English', lang: 'en' },
+                'zh-cn': { label: '简体中文', lang: 'zh-CN' },
+            },
             favicon: '/favicon.svg',
             logo: {
                 src: './src/assets/logo.svg',
             },
-			customCss: ['./src/styles/custom.css'],
+            customCss: ['./src/styles/custom.css'],
             expressiveCode: {
                 themes: ['github-dark-default', 'github-light-default'],
                 styleOverrides: {
@@ -35,33 +40,37 @@ export default defineConfig({
             sidebar: [
                 {
                     label: 'Getting Started',
+                    translations: { 'zh-CN': '快速开始' },
                     items: [
-                        { label: 'Overview & Prerequisites', slug: 'getting-started/overview' },
-                        { label: 'Installation', slug: 'getting-started/installation' },
+                        'getting-started/overview',
+                        'getting-started/installation',
                     ],
                 },
                 {
                     label: 'Backends',
+                    translations: { 'zh-CN': '后端接入' },
                     items: [
-                        { label: 'Android (scrcpy)', slug: 'backends/android' },
-                        { label: 'GameStream (Sunshine / Wolf)', slug: 'backends/gamestream' },
-                        { label: 'Linux Desktop & VNC', slug: 'backends/linux-vnc' },
-                        { label: 'RK3588 HDMI-IN', slug: 'backends/rk3588-hdmirx' },
+                        'backends/android',
+                        'backends/gamestream',
+                        'backends/linux-vnc',
+                        'backends/rk3588-hdmirx',
                     ],
                 },
                 {
                     label: 'Guides',
+                    translations: { 'zh-CN': '使用指南' },
                     items: [
-                        { label: 'Configuration (config.yml)', slug: 'guides/configuration' },
-                        { label: 'Security, Passkeys & Reverse Proxy', slug: 'guides/security' },
-                        { label: 'AI, Sharing & Stats', slug: 'guides/features' },
+                        'guides/configuration',
+                        'guides/security',
+                        'guides/features',
                     ],
                 },
                 {
                     label: 'Plugins & SDK',
+                    translations: { 'zh-CN': '插件与 SDK' },
                     items: [
-                        { label: 'Plugin Store', slug: 'plugins/store' },
-                        { label: 'Plugin SDK', slug: 'plugins/sdk' },
+                        'plugins/store',
+                        'plugins/sdk',
                     ],
                 },
             ],

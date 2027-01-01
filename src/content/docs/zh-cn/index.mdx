@@ -1,0 +1,69 @@
+---
+title: Scrmux — Screen Multiplexer
+description: 在网页上随时随地连接、分享您的设备
+template: splash
+hero:
+  title: Screen Multiplexer
+  tagline: 在网页上随时随地连接、分享您的设备
+  image:
+    file: ../../../assets/logo.svg
+    alt: Scrmux Logo
+  actions:
+    - text: Get Started
+      link: /getting-started/installation/
+      icon: right-arrow
+      variant: primary
+    - text: Live Demo
+      link: https://demo.scrmux.dev
+      icon: external
+      variant: secondary
+    - text: GitHub
+      link: https://github.com/scrmux/scrmux
+      icon: github
+      variant: minimal
+---
+
+import { Card, CardGrid, Aside } from '@astrojs/starlight/components';
+
+<Aside type="tip">
+  For the best decoding performance and WebGPU/WebCodecs compatibility, **Chrome or Chromium-based browsers** are recommended.
+</Aside>
+
+## Architecture
+
+<p align="center" style="margin: 1.5rem 0 2.5rem;">
+  <img src="/images/architecture.svg" alt="Scrmux Architecture" style="width: 100%; border-radius: 14px;" />
+</p>
+
+## Why Scrmux?
+
+<CardGrid>
+  <Card title="MCP Ready for AI Agents" icon="rocket">
+    Turn every connected phone or desktop into a real-time playground for LLMs with native Streamable HTTP MCP endpoints, vision capture, and input control.
+  </Card>
+  <Card title="Client-Side Super Resolution" icon="sun">
+    Upscale low-bitrate streams or retro games directly in the browser using WebGPU/WebGL shaders (WebSR, ArtCNN, Anime4K) with zero extra server GPU load.
+  </Card>
+  <Card title="Instant LLM OCR Translation" icon="translate">
+    Select any region on screen to extract text via client-side PaddleOCR and translate on the fly through your preferred LLM endpoint.
+  </Card>
+  <Card title="Limited-Permission Screen Sharing" icon="approve-check-circle">
+    Share any screen in one click with view-only or input permissions. Links expire automatically once the streaming session ends.
+  </Card>
+  <Card title="Android Bidirectional File Transfer & Web Terminal" icon="document">
+    Enhanced experience for Android. Drag and drop files directly onto the stream to push to `/sdcard/Download` (auto-installing `.apk` files), or browse and download via the built-in File Explorer. Connect to `Termux` or `ADB` shell with native rendering and interaction.
+  </Card>
+  <Card title="Hot-Swappable Plugin Ecosystem" icon="puzzle">
+    Extend any session via the Community Plugin Store with scoped permissions, or build and live-reload your own extensions using `@scrmux/sdk`.
+  </Card>
+</CardGrid>
+
+## Supported Backends
+
+| Backend | Video & Audio | Input & Control | Highlights |
+| :--- | :--- | :--- | :--- |
+| **Android (`scrcpy`)** | H.264 / H.265 + Audio | Multi-touch (pressure), UHID Mouse / Keyboard / Gamepad | File Transfer, Clipboard Sync, Web Shell |
+| **GameStream (`Sunshine` / `Wolf`)** | H.264 / H.265 / AV1 + Audio | Mouse, Keyboard, Touch, Gamepad, Pen | Auto mDNS discovery & PIN pairing |
+| **RK3588 (`rk3588-hdmirx`)** | Hardware H.264 / H.265 | OTG Pro 2 Controller, Keyboard, Mouse, USB Audio | Tested on Orange Pi 5 Plus Armbian |
+| **Linux (`Xvfb` / `Xorg` / `Sway`)** | H.264 / H.265 (GPU accelerated) | Mouse, Keyboard, Touch (`uinput` / `seatd`) | Headless virtual desktops |
+| **VNC** | H.264 / H.265 Video | Mouse, Keyboard | Standard VNC relay |
