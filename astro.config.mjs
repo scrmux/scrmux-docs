@@ -1,26 +1,26 @@
-// @ts-check
+// astro.config.mjs
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
-// https://astro.build/config
 export default defineConfig({
-	integrations: [
-		starlight({
-			title: 'My Docs',
-			social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/withastro/starlight' }],
-			sidebar: [
-				{
-					label: 'Guides',
-					items: [
-						// Each item here is one entry in the navigation menu.
-						{ label: 'Example Guide', slug: 'guides/example' },
-					],
-				},
-				{
-					label: 'Reference',
-					items: [{ autogenerate: { directory: 'reference' } }],
-				},
-			],
-		}),
-	],
+    site: 'https://scrmux.dev',
+    integrations: [
+        starlight({
+            title: 'Scrmux',
+            description: 'Unified browser-based remote screen streaming hub with plugin ecosystem and MCP support.',
+            social: [
+                { icon: 'github', label: 'GitHub', href: 'https://github.com/scrmux/scrmux' },
+            ],
+            sidebar: [
+                {
+                    label: 'Guides',
+                    items: [{ autogenerate: { directory: 'guides' } }],
+                },
+                {
+                    label: 'Reference',
+                    items: [{ autogenerate: { directory: 'reference' } }],
+                },
+            ],
+        }),
+    ],
 });
