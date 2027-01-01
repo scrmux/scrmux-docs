@@ -26,7 +26,7 @@ Authorization: Bearer <mcp_secret>
 Share any active device stream with others in a single click:
 
 - Choose the exact permission scope (such as **view-only** or **view and input**) before generating the share link.
-- Set time-limited access as needed.
+- Set time-limited link access as needed. Expiry prevents new connections but does not disconnect existing guests.
 - Once your streaming session ends, the share link expires automatically.
 
 ## Client-Side WebSR Super Resolution
