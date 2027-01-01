@@ -21,7 +21,7 @@ Scrmux follows a three-tier architecture: **Browser Tabs (Clients)** ↔ **NEXUS
 ### 1. Browser Side (Client)
 
 - **Modern Web Browser**: Chrome, Edge, Safari, or Firefox with **WebCodecs** hardware decoding support. Chrome or Chromium-based browsers are recommended for the best performance and compatibility.
-- **HTTPS Context (Recommended)**: Required for **WebSR Super Resolution**, **Clipboard Sync**, **WebAuthn Passkeys**, and **WebSocket** streaming mode.
+- **HTTPS Context (Recommended)**: Required for **Super Resolution**, **Clipboard Sync**, **WebAuthn Passkeys**, and **WebSocket** streaming mode.
 
 ### 2. Server Side (Where Scrmux Runs)
 
