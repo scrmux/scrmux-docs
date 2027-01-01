@@ -73,8 +73,8 @@ Download the latest single binary from [GitHub Releases](https://github.com/scrm
 
 ```bash
 mkdir -p scrmux/data && cd scrmux
-curl -fL [https://github.com/scrmux/scrmux/releases/latest/download/scrmux-linux-amd64](https://github.com/scrmux/scrmux/releases/latest/download/scrmux-linux-amd64) -o scrmux
-curl -fsSL [https://raw.githubusercontent.com/scrmux/scrmux/main/config.yml](https://raw.githubusercontent.com/scrmux/scrmux/main/config.yml) -o ./data/config.yml
+curl -fL https://github.com/scrmux/scrmux/releases/latest/download/scrmux-linux-amd64 -o scrmux
+curl -fsSL https://raw.githubusercontent.com/scrmux/scrmux/main/config.yml -o ./data/config.yml
 chmod +x scrmux
 ```
 
@@ -90,7 +90,7 @@ Start Scrmux with embedded TLS enabled:
 Clone the repository and build with `make`:
 
 ```bash
-git clone [https://github.com/scrmux/scrmux.git](https://github.com/scrmux/scrmux.git)
+git clone https://github.com/scrmux/scrmux.git
 cd scrmux
 make
 ```
