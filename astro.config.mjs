@@ -7,18 +7,51 @@ export default defineConfig({
     integrations: [
         starlight({
             title: 'Scrmux',
-            description: 'Unified browser-based remote screen streaming hub with plugin ecosystem and MCP support.',
+            description: 'The unified, zero-client streaming hub for all your screens—built for both humans and AI agents.',
+            favicon: '/favicon.svg',
+            logo: {
+                src: './src/assets/logo.svg',
+            },
             social: [
                 { icon: 'github', label: 'GitHub', href: 'https://github.com/scrmux/scrmux' },
             ],
+            // 若未来想做中英双语，取消下面 locales 注释并建 src/content/docs/zh-cn/ 即可
+            // defaultLocale: 'root',
+            // locales: {
+            //     root: { label: 'English', lang: 'en' },
+            //     'zh-cn': { label: '简体中文', lang: 'zh-CN' },
+            // },
             sidebar: [
                 {
-                    label: 'Guides',
-                    items: [{ autogenerate: { directory: 'guides' } }],
+                    label: 'Getting Started',
+                    items: [
+                        { label: 'Overview & Prerequisites', slug: 'getting-started/overview' },
+                        { label: 'Installation', slug: 'getting-started/installation' },
+                    ],
                 },
                 {
-                    label: 'Reference',
-                    items: [{ autogenerate: { directory: 'reference' } }],
+                    label: 'Backends',
+                    items: [
+                        { label: 'Android (scrcpy)', slug: 'backends/android' },
+                        { label: 'GameStream (Sunshine / Wolf)', slug: 'backends/gamestream' },
+                        { label: 'Linux Desktop & VNC', slug: 'backends/linux-vnc' },
+                        { label: 'RK3588 HDMI-IN', slug: 'backends/rk3588-hdmirx' },
+                    ],
+                },
+                {
+                    label: 'Guides',
+                    items: [
+                        { label: 'Configuration (config.yml)', slug: 'guides/configuration' },
+                        { label: 'Security, Passkeys & Reverse Proxy', slug: 'guides/security' },
+                        { label: 'AI, Sharing & Stats', slug: 'guides/features' },
+                    ],
+                },
+                {
+                    label: 'Plugins & SDK',
+                    items: [
+                        { label: 'Plugin Store', slug: 'plugins/store' },
+                        { label: 'Plugin SDK', slug: 'plugins/sdk' },
+                    ],
                 },
             ],
         }),

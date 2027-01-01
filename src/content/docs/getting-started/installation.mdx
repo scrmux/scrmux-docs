@@ -1,0 +1,109 @@
+---
+title: Installation
+description: Deploy Scrmux using Docker, pre-built single binaries, or build from source on Linux, Windows, macOS, and Termux.
+---
+
+import { Tabs, TabItem, Aside } from '@astrojs/starlight/components';
+
+Choose your preferred deployment method. Once started, open `https://<your-ip>:8081/setup` in your browser to create the administrator account.
+
+<Tabs>
+  <TabItem label="Docker (Recommended)">
+
+Create a `docker-compose.yml` file:
+
+```yaml
+services:
+  scrmux:
+    image: dukihiroi/scrmux:latest
+    container_name: scrmux
+    network_mode: host
+    restart: unless-stopped
+    devices:
+      - /dev/dri:/dev/dri
+    volumes:
+      - /dev/bus/usb:/dev/bus/usb
+      - ./data:/data
+    environment:
+      - TLS=true
+      - LISTEN=0.0.0.0:8081
+```
+
+If you only need a minimal setup without GPU or USB passthrough:
+
+```yaml
+services:
+  scrmux:
+    image: dukihiroi/scrmux:latest
+    container_name: scrmux
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      - ./data:/data
+    environment:
+      - TLS=true
+      - LISTEN=0.0.0.0:8081
+```
+
+Start the container and check logs:
+
+```bash
+docker compose up -d
+docker logs -f --tail 50 scrmux
+```
+
+<Aside type="note">
+  For RK3588 hardware encoding and HDMI-IN passthrough, see the dedicated [RK3588 HDMI-IN](/backends/rk3588-hdmirx/) guide.
+</Aside>
+
+  </TabItem>
+  <TabItem label="Pre-built Binary">
+
+Install the minimal server dependencies on Debian / Ubuntu (adjust for your target backends):
+
+```bash
+# Minimal dependencies for Android streaming & MCP:
+sudo apt update && sudo apt install -y adb ffmpeg
+
+# Optional: Linux headless virtual desktop (Xorg / Sway):
+# sudo apt install -y xvfb ffmpeg xfce4 sway wf-recorder seatd
+```
+
+Download the latest single binary from [GitHub Releases](https://github.com/scrmux/scrmux/releases) along with the default config:
+
+```bash
+mkdir -p scrmux/data && cd scrmux
+curl -fL [https://github.com/scrmux/scrmux/releases/latest/download/scrmux-linux-amd64](https://github.com/scrmux/scrmux/releases/latest/download/scrmux-linux-amd64) -o scrmux
+curl -fsSL [https://raw.githubusercontent.com/scrmux/scrmux/main/config.yml](https://raw.githubusercontent.com/scrmux/scrmux/main/config.yml) -o ./data/config.yml
+chmod +x scrmux
+```
+
+Start Scrmux with embedded TLS enabled:
+
+```bash
+./scrmux --tls
+```
+
+  </TabItem>
+  <TabItem label="Build from Source">
+
+Clone the repository and build with `make`:
+
+```bash
+git clone [https://github.com/scrmux/scrmux.git](https://github.com/scrmux/scrmux.git)
+cd scrmux
+make
+```
+
+<Aside type="caution" title="Building on Termux">
+  When building natively on Termux, run `go build -ldflags "-checklinkname=0"`.
+</Aside>
+
+  </TabItem>
+</Tabs>
+
+## Next Steps
+
+- Review all options in [Configuration (`config.yml`)](/guides/configuration/)
+- Set up [Security, Passkeys & Reverse Proxy](/guides/security/)
+- Connect your first [Android](/backends/android/) or [GameStream](/backends/gamestream/) device
