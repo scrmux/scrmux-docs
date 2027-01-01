@@ -12,6 +12,17 @@ export default defineConfig({
             logo: {
                 src: './src/assets/logo.svg',
             },
+			customCss: ['./src/styles/custom.css'],
+            expressiveCode: {
+                themes: ['github-dark-default', 'github-light-default'],
+                styleOverrides: {
+                    borderRadius: '0.75rem',
+                    borderColor: 'var(--sl-color-hairline-shade)',
+                    frames: {
+                        shadowColor: 'rgba(0, 0, 0, 0.04)',
+                    },
+                },
+            },
             social: [
                 { icon: 'github', label: 'GitHub', href: 'https://github.com/scrmux/scrmux' },
             ],

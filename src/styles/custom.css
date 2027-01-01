@@ -1,0 +1,94 @@
+/* src/styles/custom.css */
+
+/* 1. 暗色模式配色（Starlight 的 :root 默认为暗色模式） */
+:root {
+  --sl-color-accent-low: #381808;
+  --sl-color-accent: #f97316;
+  --sl-color-accent-high: #fdba74;
+
+  /* 用更干净的中性深灰替代默认偏蓝的暗底 */
+  --sl-color-bg: #0c0e12;
+  --sl-color-bg-nav: #0c0e12;
+  --sl-color-bg-sidebar: #101318;
+  --sl-color-hairline-light: rgba(255, 255, 255, 0.08);
+  --sl-color-hairline-shade: rgba(255, 255, 255, 0.1);
+}
+
+/* 2. 亮色模式配色（对齐 Scrmux 暖橙色 Logo） */
+:root[data-theme='light'] {
+  --sl-color-accent-low: #fff2e8;
+  --sl-color-accent: #ea580c;
+  --sl-color-accent-high: #9a3412;
+
+  --sl-color-bg: #ffffff;
+  --sl-color-bg-nav: #ffffff;
+  --sl-color-bg-sidebar: #fafafa;
+  --sl-color-hairline-light: #eef0f3;
+  --sl-color-hairline-shade: #e5e7eb;
+}
+
+/* 3. 顶部导航栏：半透明毛玻璃 */
+header.header {
+  background-color: color-mix(in srgb, var(--sl-color-bg-nav) 82%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.site-title {
+  color: var(--sl-color-text) !important;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* 4. 侧边栏：把实心高亮块改成柔色圆角胶囊 */
+.sidebar-content a {
+  border-radius: 0.5rem;
+  padding-block: 0.4rem;
+  padding-inline: 0.65rem;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sidebar-content a[aria-current='page'],
+.sidebar-content a[aria-current='page']:hover {
+  background-color: var(--sl-color-accent-low);
+  color: var(--sl-color-accent-high);
+  font-weight: 600;
+}
+
+/* 5. 搜索框更柔和 */
+site-search button[data-open-modal] {
+  border-radius: 0.625rem;
+  border-color: var(--sl-color-hairline-shade);
+  background-color: var(--sl-color-bg-sidebar);
+}
+
+/* 6. 提示框 (Aside)：加圆角与柔和边框，去掉生硬直角 */
+.starlight-aside {
+  border-radius: 0.75rem;
+  border-inline-start-width: 3px;
+  padding: 1rem 1.25rem;
+}
+
+/* 7. 首页特性卡片 (Card)：圆角 + 悬停微浮起 */
+.card {
+  border-radius: 0.875rem !important;
+  border-color: var(--sl-color-hairline-shade) !important;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  border-color: var(--sl-color-accent) !important;
+  box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.12);
+}
+
+/* 8. 正文排版细节：标题字距微收紧，表格与按钮加圆角 */
+.sl-markdown-content h1,
+.sl-markdown-content h2,
+.sl-markdown-content h3 {
+  letter-spacing: -0.02em;
+}
+
+.sl-link-button {
+  border-radius: 0.625rem !important;
+}
